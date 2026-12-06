@@ -44,6 +44,7 @@
   function showPassed(now) {
     $('cd').hidden = true;
     $('cal').hidden = true;
+    $('gcal').hidden = true;
     $('mlabel').textContent = 'You turned 1 billion seconds old on';
     var days = Math.floor((now - target) / 86400000);
     var p = $('passed');
@@ -61,7 +62,6 @@
 
   function buildIcs() {
     var end = new Date(target.getTime() + 60 * 1000);
-    // First alert: 9:00 AM (local time) on the day before the milestone
     var remind = new Date(target.getTime());
     remind.setDate(remind.getDate() - 1);
     remind.setHours(9, 0, 0, 0);
@@ -74,7 +74,7 @@
       'DTSTART:' + icsStamp(target),
       'DTEND:' + icsStamp(end),
       'SUMMARY:I turn 1 billion seconds old!',
-      'DESCRIPTION:The moment I reach one billion seconds of age.',
+      'DESCRIPTION:The moment I turn 1 billion seconds old!',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:1 billion seconds is tomorrow', 'TRIGGER:-PT' + minsBefore + 'M', 'END:VALARM',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:1 billion seconds is now', 'TRIGGER:PT0S', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'
@@ -103,6 +103,17 @@
     if (target) saveFile('1-billion-seconds.ics', buildIcs());
   });
 
+  // Opens Google Calendar with the event pre-filled; the user just clicks Save
+  $('gcal').addEventListener('click', function () {
+    if (!target) return;
+    var end = new Date(target.getTime() + 60 * 1000);
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('I turn 1 billion seconds old!') +
+      '&dates=' + icsStamp(target) + '/' + icsStamp(end) +
+      '&details=' + encodeURIComponent('The moment I turn 1 billion seconds old!');
+    window.open(url, '_blank', 'noopener');
+  });
+
   $('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var err = $('error');
@@ -127,6 +138,7 @@
     $('results').hidden = false;
     $('cd').hidden = false;
     $('cal').hidden = false;
+    $('gcal').hidden = false;
     $('passed').hidden = true;
     $('mlabel').textContent = 'You will turn 1 billion seconds old on';
 
