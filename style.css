@@ -1,0 +1,72 @@
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f3ec; --card:#ffffff; --text:#1c1a17; --muted:#6b665d; --accent:#c8851a; --accent-text:#ffffff; --line:#e4dfd3; --glow:rgba(200,133,26,.15);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0f14; --card:#151922; --text:#f1ede4; --muted:#9a9588; --accent:#f2b84b; --accent-text:#1a1305; --line:#262c38; --glow:rgba(242,184,75,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d0f14; --card:#151922; --text:#f1ede4; --muted:#9a9588; --accent:#f2b84b; --accent-text:#1a1305; --line:#262c38; --glow:rgba(242,184,75,.14);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+}
+main{max-width:640px; margin:0 auto; padding:40px 20px 60px}
+header{text-align:center; margin-bottom:28px}
+.big{
+  font-size:clamp(1.9rem,8vw,3.2rem); font-weight:700; letter-spacing:.02em;
+  color:var(--accent); font-variant-numeric:tabular-nums; margin:0;
+}
+.sub{font-family:system-ui,sans-serif; color:var(--muted); margin:8px 0 0; font-size:1rem}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px}
+
+form{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; font-family:system-ui,sans-serif}
+label{display:flex; flex-direction:column; gap:6px; font-size:.85rem; color:var(--muted)}
+input{
+  font:inherit; font-size:1rem; padding:11px 12px; border-radius:10px; width:100%; height:46px; margin:0;
+  border:1px solid var(--line); background:var(--bg); color:var(--text); min-width:0;
+}
+input:focus{outline:2px solid var(--accent); outline-offset:1px}
+button{
+  grid-column:1/-1; font:inherit; font-weight:600; font-size:1.05rem; padding:13px;
+  border:0; border-radius:10px; background:var(--accent); color:var(--accent-text); cursor:pointer;
+}
+button:hover{filter:brightness(1.07)}
+#error{color:#d6453b; font-family:system-ui,sans-serif; margin:12px 0 0; min-height:1.2em; text-align:center}
+#results[hidden]{display:none}
+
+.label{font-family:system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; color:var(--muted); margin:0 0 8px}
+.age{font-size:clamp(1.6rem,7vw,2.5rem); font-weight:700; font-variant-numeric:tabular-nums; margin:0; word-break:break-all}
+.age-unit{font-family:system-ui,sans-serif; font-size:1rem; color:var(--muted); margin:0}
+.bar{height:10px; background:var(--bg); border:1px solid var(--line); border-radius:99px; overflow:hidden; margin-top:16px}
+.bar>div{height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .4s}
+.pct{font-family:system-ui,sans-serif; color:var(--muted); font-size:.85rem; margin:8px 0 0}
+.date{font-size:1.25rem; line-height:1.4; margin:0}
+
+.countdown{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; text-align:center}
+.countdown[hidden]{display:none}
+.countdown div{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px 4px}
+.countdown b{display:block; font-size:clamp(1.4rem,6vw,2rem); font-variant-numeric:tabular-nums; color:var(--accent)}
+.countdown span{font-family:system-ui,sans-serif; font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.1em}
+.cal-btn{
+  display:block; width:100%; margin-top:16px; padding:12px; font-size:1rem;
+  background:transparent; color:var(--accent); border:1.5px solid var(--accent);
+}
+.cal-btn:hover{background:var(--accent); color:var(--accent-text); filter:none}
+.cal-btn[hidden]{display:none}
+.passed{font-family:system-ui,sans-serif; color:var(--muted); margin:14px 0 0}
+.passed[hidden]{display:none}
+
+footer{text-align:center; font-family:system-ui,sans-serif; color:var(--muted); font-size:.8rem}
+
+@media (max-width:420px){form{grid-template-columns:1fr}}

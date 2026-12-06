@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1,000,000,000 Seconds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="big">1,000,000,000 seconds</h1>
+    <p class="sub">A billion seconds is about 31 years, 8 months. When is yours?</p>
+  </header>
+
+  <section class="card">
+    <form id="form">
+      <label>Date of birth
+        <input type="text" id="dob" inputmode="numeric" placeholder="yyyy/mm/dd" maxlength="10" autocomplete="off" required>
+      </label>
+      <label>Time of birth
+        <input type="time" id="tob">
+      </label>
+      <button type="submit">Calculate</button>
+    </form>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card">
+      <p class="label">You are</p>
+      <p class="age"><span id="age">0</span></p>
+      <p class="age-unit">seconds old</p>
+      <div class="bar"><div id="fill"></div></div>
+      <p class="pct" id="pct"></p>
+    </section>
+
+    <section class="card">
+      <p class="label" id="mlabel">You will turn 1 billion seconds old on</p>
+      <p class="date" id="mdate"></p>
+      <div id="cd" class="countdown">
+        <div><b id="d">0</b><span>days</span></div>
+        <div><b id="h">0</b><span>hours</span></div>
+        <div><b id="m">0</b><span>minutes</span></div>
+        <div><b id="s">0</b><span>seconds</span></div>
+      </div>
+      <button type="button" id="cal" class="cal-btn">Add reminder to calendar</button>
+      <p class="passed" id="passed" hidden></p>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
